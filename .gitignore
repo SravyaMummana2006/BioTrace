@@ -22,6 +22,7 @@ Thumbs.db
 ai-engine/models/mediapipe/*.task
 
 # Local Tooling & Sandboxes
+.commandcode/
 .tools/
 scratch/
 ProcLogs/
@@ -65,21 +66,15 @@ share/python-wheels/
 MANIFEST
 
 # ------------------------------------------------------------------------------
-# Java & Maven Client
+# React Frontend (Vite)
 # ------------------------------------------------------------------------------
-java-client/target/
-java-client/bin/
-java-client/.flattened-pom.xml
-*.class
-*.jar
-*.war
-*.ear
-*.nar
-*.zip
-*.tar.gz
-*.rar
-hs_err_pid*
-replay_pid*
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # ------------------------------------------------------------------------------
 # IDEs and Editors
@@ -146,4 +141,3 @@ ai-engine/data/cache/*
 *.log
 logs/
 ai-engine/logs/
-java-client/logs/

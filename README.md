@@ -1,81 +1,185 @@
-# BIOTrace: Biological Intelligence & Multimodal Media Authenticity
+<div align="center">
 
-[![Java 21](https://img.shields.io/badge/Java-21%20LTS-007396?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+# 🧬 BIOTrace
+
+**Biological Intelligence & Multimodal Media Authenticity**
+
+_Detect synthetic and manipulated facial media with physiology, not just pixels._
+
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Python](https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Build: Maven](https://img.shields.io/badge/Build-Maven%203.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Tests: See verified results](https://img.shields.io/badge/Tests-See%20verified%20results-brightgreen.svg)](#8-testing--verification)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0F766E.svg)](CONTRIBUTING.md)
+[![Status](https://img.shields.io/badge/status-research%20grade-0F766E.svg)](#-scientific-integrity)
 
-> **BIOTrace** is an open-source biological intelligence and multimodal media authenticity platform designed to detect synthetic and manipulated facial media (deepfakes, face swaps, generative diffusion). It combines deep convolutional visual representations with remote photoplethysmography (rPPG) and facial kinematic dynamics under strict, zero-leakage bipartite actor isolation.
+**[Quick Start](#-quick-start)** · **[Run It](#-run-it-your-way)** · **[How It Works](#-how-it-works)** · **[Results](#-empirical-benchmarks)** · **[Docs](#-documentation)**
 
----
-
-## Table of Contents
-1. [Scientific Motivation & Core Hypothesis](#1-scientific-motivation--core-hypothesis)
-2. [Key Implemented Capabilities](#2-key-implemented-capabilities)
-3. [System Architecture](#3-system-architecture)
-4. [Empirical Benchmark Results](#4-empirical-benchmark-results)
-5. [User Interface & Visual Evidence](#5-user-interface--visual-evidence)
-6. [Technology Stack](#6-technology-stack)
-7. [Installation & Quickstart](#7-installation--quickstart)
-8. [Testing & Verification](#8-testing--verification)
-9. [Documentation & Research Reports](#9-documentation--research-reports)
-10. [Authorship & License](#10-authorship--license)
-11. [Citation](#11-citation)
+</div>
 
 ---
 
-## 1. Scientific Motivation & Core Hypothesis
-
-State-of-the-art generative video models and deepfake algorithms can fabricate photorealistic spatial facial textures with microscopic fidelity. However, natural human biology operates under strict physiological and temporal constraints that generative architectures struggle to synthesize consistently:
-
-- **Subcutaneous Blood Volume Pulse (rPPG)**: Cardiac systolic and diastolic phases induce subtle, periodic chrominance shifts in facial skin tissue. In synthetic videos, generative blending, frame warping, and boundary Poisson reconstruction disrupt pulse wave continuity.
-- **Facial Kinematics & Eye Dynamics**: Human blinks and ocular movements follow constrained kinematic velocity profiles characterized by the Eye Aspect Ratio (EAR). Generative face reenactments frequently exhibit unnatural opening/closing velocities, temporal jitter, or omitted blinks.
-- **Bilateral Asymmetry**: Biological facial motion is coordinated yet naturally asymmetric across facial hemispheres. Synthetic replacements often distort bilateral dynamic synchrony.
-
-### The Research Question:
-> *Can multimodal physiological and temporal facial evidence provide complementary information to visual convolutional models for detecting manipulated videos under strict, identity-isolated evaluation?*
+> **BIOTrace** is an open-source biological intelligence and multimodal media authenticity platform for detecting deepfakes, face swaps, and generative diffusion. It fuses a convolutional visual model with **remote photoplethysmography (rPPG)** and **facial kinematic dynamics** under strict, zero-leakage bipartite actor isolation — because generative models fake pixels well, but they struggle to fake a pulse.
 
 ---
 
-## 2. Key Implemented Capabilities
+## 📖 Table of Contents
 
-### 🔬 Multi-Tiered Detection Pipeline
-- **Phase 6 Visual Baseline**: Fine-tuned EfficientNet-B0 backbone with video-level mean-logit pooling across 10 uniformly sampled frames ($224 \times 224$ RGB, ImageNet normalization).
-- **Phase 9 Physiological Baseline**: Random Forest classifier evaluating a curated 10-feature vector spanning continuous EAR kinematics, exploratory short-window rPPG (CHROM vs. POS), and bilateral ocular asymmetry.
-- **Phase 10 Multimodal Fusion**: L2-regularized Logistic Regression model combining standardized visual logit representations with physiological probability predictions.
-
-### 🖥️ Forensic Studio Desktop Workstation
-- **Java 21 Swing Desktop UI**: Powered by the **FlatLaf Dark** theme and cyber-forensic color system.
-- **Interactive Physiological Telemetry**: Integrated **JFreeChart** waveform panel (`SignalWaveformPanel`) rendering real-time rPPG pulse waveforms (CHROM & POS) alongside Eye Aspect Ratio trajectories.
-- **Audit Logging & History**: Embedded SQLite database (`SqliteJobRepository`) preserving full provenance, execution timestamps, model parameters, and video-level verdicts.
-- **Non-Blocking Concurrency**: Multithreaded asynchronous orchestrator (`AsyncJobOrchestrator`) keeping the UI responsive during intensive inference.
+| | Section |
+| :-: | :--- |
+| ✨ | [Highlights](#-highlights) |
+| 🚀 | [Quick Start](#-quick-start) |
+| 💻 | [Run It Your Way](#-run-it-your-way) |
+| 🧠 | [How It Works](#-how-it-works) |
+| 📊 | [Empirical Benchmarks](#-empirical-benchmarks) |
+| 🖼 | [Screenshots](#-screenshots) |
+| 🧰 | [Tech Stack](#-tech-stack) |
+| 🧪 | [Testing](#-testing) |
+| 📁 | [Project Layout](#-project-layout) |
+| 🩺 | [Troubleshooting](#-troubleshooting) |
+| 📚 | [Documentation](#-documentation) |
+| 👤 | [Author & License](#-author--license) |
+| 📝 | [Citation](#-citation) |
 
 ---
 
-## 3. System Architecture
+## ✨ Highlights
 
-BIOTrace features a decoupled two-tier architecture communicating over an asynchronous HTTP/REST gateway:
+| | Capability |
+| :-: | :--- |
+| 🔬 | **Three-model pipeline** — EfficientNet-B0 visual baseline, Random Forest physiological baseline, and L2-regularized logistic-regression fusion. |
+| 💓 | **Physiology-aware** — rPPG blood-volume pulse (CHROM/POS), EAR blink kinematics, and bilateral asymmetry. |
+| 🖥️ | **Forensic Studio** — React + TypeScript workstation with upload, live progress, waveform telemetry, and verdict synthesis. |
+| 📊 | **Explainability** — deterministic modality breakdowns, temporal evidence charts, and JSON/PDF case reports. |
+| 🗂️ | **Audit trail** — browser-persisted case history reconciled with the live engine. |
+| 🔒 | **Scientific guardrails** — uncalibrated scores are labeled as such; reports never claim binary guilt or innocence. |
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone
+
+```bash
+git clone https://github.com/SravyaMummana2006/BioTrace.git
+cd BioTrace
+```
+
+> No Git? Use **Code → Download ZIP** on GitHub, then unzip and `cd BioTrace`.
+
+### 2. Prerequisites
+
+| Tool | Version | Needed for |
+| :--- | :--- | :--- |
+| 🐍 **Python** | 3.11 – 3.13 | AI engine |
+| 🟢 **Node.js + npm** | 18+ | React workstation |
+| 🧰 **Git** | any | cloning / updates |
+
+### 3. One-time setup
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r ai-engine/requirements.txt
+.venv/bin/python scripts/download_models.py
+npm --prefix frontend install --include=dev
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r ai-engine/requirements.txt
+.\.venv\Scripts\python.exe scripts/download_models.py
+npm --prefix frontend install --include=dev
+```
+
+> 💡 `--include=dev` guarantees Vite and TypeScript install even if `NODE_ENV=production` is set in your shell.
+
+### 4. Launch
+
+**macOS / Linux**
+
+```bash
+./run_workstation.sh
+```
+
+**Windows**
+
+```powershell
+.\run_workstation.bat
+```
+
+The launcher picks a free port, starts the FastAPI engine, waits for the health check, and opens the React workstation in your browser. Close the dev server (or press `Ctrl+C`) to stop both.
+
+> ⏱️ First launch downloads nothing extra if models are present; model inference initializes lazily.
+
+---
+
+## 💻 Run It Your Way
+
+### Option A — One command (recommended)
+
+```bash
+./run_workstation.sh        # macOS / Linux
+.\run_workstation.bat       # Windows
+```
+
+### Option B — Manual development (two terminals)
+
+```bash
+# Terminal 1 — AI engine
+BIOTRACE_WORKER_THREADS=1 .venv/bin/python -m uvicorn biotrace.main:create_app \
+  --factory --app-dir ai-engine/src --host 127.0.0.1 --port 8000
+
+# Terminal 2 — React dev server (proxies /api -> :8000)
+cd frontend
+npm run dev
+```
+
+Open **http://localhost:5173**. The Vite proxy forwards `/api/*` to the engine.
+
+### Option C — Production, single origin (one URL)
+
+```bash
+npm --prefix frontend run build
+.venv/bin/python -m uvicorn biotrace.main:create_app \
+  --factory --app-dir ai-engine/src --host 127.0.0.1 --port 8000
+```
+
+Open **http://127.0.0.1:8000** — FastAPI serves the built SPA and the API together.
+
+> 🌐 Want it on your LAN? Swap `--host 127.0.0.1` for `--host 0.0.0.0` and open `http://<your-ip>:8000`.
+> 🔌 Point the dev server at another backend with `VITE_API_TARGET=http://127.0.0.1:PORT npm run dev`.
+
+---
+
+## 🧠 How It Works
 
 ```mermaid
 flowchart TD
-    subgraph DesktopClient["Java 21 Forensic Client (java-client)"]
-        UI["Forensic Studio UI\n(Swing / FlatLaf Dark)"]
-        Waveform["SignalWaveformPanel\n(JFreeChart Waveform Telemetry)"]
-        Orchestrator["AsyncJobOrchestrator\n(ScheduledExecutorService)"]
-        SQLite["SqliteJobRepository\n(Embedded SQLite / JDBC)"]
-        ApiClient["HttpForensicApiClient\n(java.net.http.HttpClient)"]
+    subgraph WebClient["React Forensic Workstation (frontend)"]
+        UI["Forensic Studio UI\n(React + Tailwind CSS)"]
+        Charts["Signal & Temporal Charts\n(Recharts)"]
+        Hooks["Health & Job Polling\n(Async Hooks)"]
+        History["Audit History\n(localStorage Snapshots)"]
+        ApiClient["Typed REST Client\n(fetch + multipart upload)"]
 
-        UI --> Orchestrator
-        UI --> Waveform
-        Orchestrator --> ApiClient
-        Orchestrator --> SQLite
+        UI --> Hooks
+        UI --> Charts
+        Hooks --> History
+        Hooks --> ApiClient
     end
 
     subgraph REST["REST API Gateway (Port 8000)"]
         Gateway["FastAPI Gateway\n(Pydantic v2 Schemas)"]
+        Uploads["Upload Endpoint\n(data/uploads)"]
     end
 
     subgraph Backend["Python AI Engine (ai-engine)"]
@@ -89,28 +193,38 @@ flowchart TD
         end
 
         Gateway --> JobMgr
+        Gateway --> Uploads
         JobMgr --> Inspector
         JobMgr --> Visual
         JobMgr --> Phys
         JobMgr --> Fusion
     end
 
-    ApiClient <==>|HTTP POST / GET| Gateway
+    ApiClient <==>|HTTP POST / GET / multipart| Gateway
 ```
 
-For complete technical specifications, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**The pipeline in one breath:** upload a video → sample 10 frames for the visual baseline → extract 10 physiological features (EAR kinematics, rPPG chromatic consistency, bilateral asymmetry) → fuse standardized probabilities → render a verdict, telemetry, and an explainable report.
+
+### 🧪 Scientific integrity
+
+- Scores are **uncalibrated heuristics**, not legal or clinical proof.
+- Physiological consistency ≠ authenticity; unusual physiology ≠ manipulation.
+- Protocol C splits are frozen and **identity-isolated** (zero leakage between train/validation/test).
+- Reports explicitly separate what was measured from what could not be measured.
+
+See [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) and [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md).
 
 ---
 
-## 4. Empirical Benchmark Results
+## 📊 Empirical Benchmarks
 
-All evaluations were conducted on the **HiDF** dataset under **Protocol C**:
-- **Frozen Manifest SHA-256**: `c15300c15ca78fb58ab16d8f01549534dffb05fb9d75664ac14b2d12c0af06b7`
-- **Bipartite Actor Isolation**: Zero identity overlap between training ($N = 6,106$), validation ($N = 1,308$), and held-out test ($N = 1,308$) partitions.
-- **Held-Out Test Set**: 654 authentic videos, 654 manipulated videos.
+Evaluated on **HiDF** under **Protocol C**:
 
-### Comparative Evaluation Metrics
-| Model | Operating Threshold ($\theta$) | ROC-AUC (95% CI) | PR-AUC | Accuracy (%) | Precision | Recall | F1 Score | Equal Error Rate (EER) | Brier Score |
+- **Frozen manifest SHA-256**: `c15300c15ca78fb58ab16d8f01549534dffb05fb9d75664ac14b2d12c0af06b7`
+- **Bipartite actor isolation**: train $N = 6{,}106$, validation $N = 1{,}308$, test $N = 1{,}308$ — zero identity overlap
+- **Held-out test set**: 654 authentic + 654 manipulated videos
+
+| Model | Threshold ($\theta$) | ROC-AUC (95% CI) | PR-AUC | Accuracy | Precision | Recall | F1 | EER | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Visual Baseline**<br>*(Phase 6 EfficientNet-B0)* | $0.5343^*$<br>$0.5000$ | $0.7821$<br>$(0.7571, 0.8054)$ | $0.7550$ | $71.64\%$<br>$72.25\%$ | $0.7180$<br>$0.6969$ | $0.7125$<br>$0.7875$ | $0.7153$<br>$0.7394$ | $28.13\%$ | $0.1991$ |
 | **Physiological Baseline**<br>*(Phase 9 Random Forest)* | $0.5128^*$<br>$0.5000$ | $0.6267$<br>$(0.5975, 0.6581)$ | $0.6117$ | $58.33\%$<br>$57.95\%$ | $0.5832$<br>$0.5737$ | $0.5841$<br>$0.6193$ | $0.5837$<br>$0.5956$ | $41.67\%$ | $0.2380$ |
@@ -118,174 +232,156 @@ All evaluations were conducted on the **HiDF** dataset under **Protocol C**:
 
 $^*$ *Operating threshold optimized strictly on the validation partition.*
 
-### Key Scientific Findings:
-- **Modest Empirical Gain**: Multimodal fusion improves ROC-AUC by **+0.0132** (+1.32%) and PR-AUC by **+0.0249** (+2.49%) over the standalone visual baseline, reducing calibration Brier score from 0.1991 to 0.1866.
-- **Statistical Significance (Bootstrap $B = 10,000$)**: The 95% bootstrap confidence interval for $\Delta \text{ROC-AUC}$ is $[-0.0007, +0.0274]$ ($p = 0.969$ one-tailed). Because the two-tailed interval slightly crosses zero, the improvement is **modest and not statistically decisive**.
-- **Error Recovery**: In 224 cases where the visual baseline failed, the physiological model was correct; multimodal fusion successfully recovered **104 of these visual failure cases** (net gain of $+7$ cases).
-- **Physical Caveat**: Video duration (~2.96 seconds) imposes a Rayleigh frequency resolution limit of $\Delta f \approx 0.338\,\text{Hz} \approx 20.3\,\text{BPM}$. Extracted rPPG metrics represent exploratory short-window chromatic consistency rather than clinical vital signs.
+**Takeaways**
 
-For complete research methodology and in-depth error interaction analyses, see [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) and [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md).
+- Fusion improves ROC-AUC by **+0.0132** and PR-AUC by **+0.0249**, with Brier score **0.1991 → 0.1866**.
+- Bootstrap $B = 10{,}000$ gives $\Delta\text{ROC-AUC}$ 95% CI $[-0.0007, +0.0274]$ ($p = 0.969$ one-tailed) — **modest, not statistically decisive**.
+- Physiology recovered **104 of 224** visual-failure cases (net $+7$).
+- ~2.96 s clips impose a Rayleigh resolution of $\Delta f \approx 0.338\,\text{Hz} \approx 20.3\,\text{BPM}$ — treat rPPG as exploratory, not clinical.
 
 ---
 
-## 5. User Interface & Visual Evidence
+## 🖼 Screenshots
 
-### Authentic Video Forensic Analysis
-Forensic Studio evaluating a verified authentic video sample:
+<details>
+<summary><b>Legacy desktop-client captures (historical reference)</b></summary>
+
+<br>
+
+These images show the previous Java desktop client and are kept for provenance. The current frontend is the React workstation described above.
+
+**Authentic sample**
+
 ![Authentic Multimodal Analysis](reports/screenshots/final_authentic_multimodal_analysis.png)
 
-### Manipulated (Deepfake) Video Forensic Analysis
-Forensic Studio detecting synthetic facial manipulation:
+**Manipulated sample**
+
 ![Manipulated Multimodal Analysis](reports/screenshots/final_manipulated_multimodal_analysis.png)
 
----
-
-## 6. Technology Stack
-
-### Java 21 Forensic Client (`java-client/`)
-- **Runtime**: Java 21 LTS (tested with JDK 26, bytecode release target 21)
-- **Build System**: Apache Maven 3.9+
-- **Look-and-Feel**: FlatLaf Dark 3.4
-- **Visualization**: JFreeChart 1.5.4
-- **Persistence**: SQLite JDBC 3.45.1
-- **JSON Processing**: Jackson Databind 2.16.1
-
-### Python AI Engine (`ai-engine/`)
-- **Runtime**: Python 3.11–3.13
-- **REST Framework**: FastAPI 0.110+, Uvicorn 0.28+
-- **Deep Learning**: PyTorch 2.2+, Torchvision 0.17+
-- **Computer Vision**: OpenCV (`cv2`, contrib) 4.9+, MediaPipe 1.2+ (Tasks API)
-- **Face Landmarking**: MediaPipe Tasks `FaceLandmarker` via `biotrace.vision.mediapipe_compat`
-- **Machine Learning & Signals**: scikit-learn 1.4+, SciPy 1.10+, NumPy 1.26+, joblib 1.3+
-- **Data Schemas**: Pydantic v2.6+
+</details>
 
 ---
 
-## 7. Installation & Quickstart
+## 🧰 Tech Stack
 
-### Prerequisites
-
-- JDK 21 or newer, available on `PATH` or through `JAVA_HOME`.
-- Apache Maven on `PATH`.
-- Python 3.11–3.13 with pip.
-- Git to clone the repository.
-
-### Get BioTrace with Git
-
-For a first-time checkout, run these commands in Windows Command Prompt, PowerShell, or macOS Terminal:
-
-```text
-git clone https://github.com/SravyaMummana2006/BioTrace.git
-cd BioTrace
-```
-
-If you already cloned BioTrace, open a terminal in the BioTrace folder and pull updates:
-
-```text
-git pull --ff-only
-```
-
-Run the setup and launch commands below from the BioTrace folder.
-
-### Windows
-
-One-time setup in PowerShell (shown with Python 3.13):
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r ai-engine/requirements.txt
-.\.venv\Scripts\python.exe scripts/download_models.py
-```
-
-Start BioTrace with one command in PowerShell or Command Prompt:
-
-```powershell
-.\run_workstation.bat
-```
-
-You can also double-click `run_workstation.bat` in File Explorer.
-
-### macOS (Apple Silicon)
-
-One-time setup (use a supported Python version):
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r ai-engine/requirements.txt
-.venv/bin/python scripts/download_models.py
-```
-
-Start BioTrace with one command:
-
-```bash
-./run_workstation.sh
-```
-
-On both platforms, the launcher starts the FastAPI backend on a free loopback port, waits for its health check, and opens the Java desktop client. Closing the desktop client stops the backend started by that launcher. Use the same command for subsequent launches.
-
-The model setup script downloads the MediaPipe face landmarker and checks the included visual, physiological, and fusion model artifacts. To verify the assets again, run `scripts/download_models.py --check` with the virtual environment's Python.
+| Layer | Stack |
+| :--- | :--- |
+| **Frontend** | React 18 · TypeScript 5 · Vite 5 · Tailwind CSS 3.4 · Recharts 2 · React Router 6 |
+| **Backend** | FastAPI 0.110+ · Uvicorn · Pydantic v2 |
+| **ML / CV** | PyTorch 2.2+ · Torchvision · scikit-learn · MediaPipe 1.2+ · OpenCV · SciPy · NumPy |
+| **Storage** | In-memory job store · browser `localStorage` history · `ai-engine/data/uploads` |
+| **Testing** | pytest (backend) · Vitest + Testing Library (frontend) |
 
 ---
 
-## 8. Testing & Verification
+## 🧪 Testing
 
-The repository contains an exhaustive automated test suite covering unit, domain, service, API, and live end-to-end integration workflows.
+**Backend**
 
-### Python Test Suite
 ```bash
 cd ai-engine
 python -m pytest tests -q
 ```
-*Verified on macOS Apple Silicon (Python 3.13, MediaPipe 1.2.3): **301 passed, 8 skipped, 7 failed**. The remaining failures require external research artifacts that are intentionally not committed: the HiDF extracted videos, derived fusion score caches, and Phase 8/9 feature inputs. The manifest, audit, and metric files themselves resolve from `reports/data/`.*
 
-### Java Test Suite
+**Frontend**
+
 ```bash
-cd java-client
-mvn test
+cd frontend
+npm run typecheck
+npm run build
+npm test
 ```
-*Verified on macOS: **65 tests, 53 passed, 9 skipped, 3 failed**. The three failures require HiDF fixture videos under `data/extracted/hidf/` and `datasets/test_synthetic.mp4`. The live workstation workflow passes separately against a running backend.*
+
+<details>
+<summary><b>Verified results & notes</b></summary>
+
+<br>
+
+- **Python** (macOS Apple Silicon, Python 3.13, MediaPipe 1.2.3): **306 passed, 8 skipped, 7 failed**. The 7 failures require uncommitted HiDF research artifacts (extracted videos, fusion score caches, Phase 8/9 feature inputs).
+- **Frontend**: typecheck, production build, and **34 Vitest tests** covering API error mapping/upload, polling retry/reset, history reconciliation, verdict derivation, components, and the app shell.
+
+</details>
 
 ---
 
-## 9. Documentation & Research Reports
+## 📁 Project Layout
 
-Detailed technical documentation and phase evaluation reports:
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Comprehensive software architecture, service diagrams, and data contracts.
-- [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) — Protocol C split, bipartite actor isolation, and feature extraction mathematics.
-- [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md) — Experimental evaluation metrics, bootstrap significance, error interaction analysis, and validity limits.
-- [Phase 10 fusion report](reports/history/phase10_fusion_report.md) — Phase 10 multimodal fusion experiment log and full parameter disclosure.
-- [Final application acceptance report](reports/history/final_application_acceptance_report.md) — End-to-end integration verification report and UI acceptance checklist.
-
-Research artifacts are grouped to keep the repository root focused:
-- `reports/history/` — phase reports, audits, design notes, and verification logs.
-- `reports/data/` — metrics JSON, manifests, distributions, and cryptographic hash records.
-- `reports/screenshots/` — UI evidence figures.
+```text
+BioTrace/
+├── frontend/                 # React + TypeScript workstation (Vite)
+│   ├── src/
+│   │   ├── api/              # typed REST client + contracts
+│   │   ├── components/       # cards, badges, charts, dropzone, layout
+│   │   ├── hooks/            # health, job polling, history
+│   │   ├── lib/              # verdict logic, formatting, report text
+│   │   ├── views/            # Studio · Explainability · Audit · Diagnostics
+│   │   └── test/             # Vitest + Testing Library
+│   └── dist/                 # production build (gitignored)
+├── ai-engine/                # FastAPI + PyTorch AI engine
+│   └── src/biotrace/
+│       ├── api/v1/           # health · jobs · uploads · baseline · multimodal
+│       ├── services/         # job manager + video inspector
+│       ├── visual_detection/ # EfficientNet-B0 baseline
+│       ├── rppg/             # CHROM/POS signal extraction
+│       ├── facial_dynamics/  # EAR + blink kinematics
+│       └── multimodal/       # fusion orchestration
+├── scripts/                  # dataset + model utilities
+├── docs/                     # architecture, methodology, results
+├── reports/                  # history, metrics, screenshots
+├── run_workstation.sh        # one-command launcher (macOS/Linux)
+└── run_workstation.bat       # one-command launcher (Windows)
+```
 
 ---
 
-## 10. Authorship & License
+## 🩺 Troubleshooting
 
-### Author & Maintainer
-**Sravya Mummana**  
-GitHub: [@SravyaMummana2006](https://github.com/SravyaMummana2006)  
-Project Repository: [https://github.com/SravyaMummana2006/BioTrace](https://github.com/SravyaMummana2006/BioTrace)
-
-### License
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for complete terms and third-party notices.
+| Symptom | Fix |
+| :--- | :--- |
+| `vite: not found` / `tsc: not found` | Dev deps were skipped (`NODE_ENV=production`). Run `npm --prefix frontend install --include=dev`. |
+| Header shows **ENGINE: OFFLINE** | Backend isn't running or the wrong port is targeted. Start the launcher, or set `VITE_API_TARGET`. |
+| `Address already in use` | Launcher picks a free port automatically; for manual runs, change `--port`. |
+| Multimodal shows **MODELS_MISSING** | Run `.venv/bin/python scripts/download_models.py`, then check `/api/v1/multimodal/info`. |
+| Upload returns **413** | Raise `BIOTRACE_MAX_VIDEO_SIZE_MB` (default 500) before starting the engine. |
+| UI looks stale after a build | FastAPI mounts `frontend/dist` at startup — restart the backend. |
+| Deep link 404 | Use the production single-origin mode, or the Vite dev server; both serve the SPA fallback. |
 
 ---
 
-## 11. Citation
+## 📚 Documentation
 
-If you utilize BIOTrace in your research, academic benchmarks, or digital forensics tooling, please cite this repository using the metadata below:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design, data contracts, SPA + upload flow
+- [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) — Protocol C split, actor isolation, feature math
+- [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md) — metrics, bootstrap significance, validity limits
+- [Phase 10 fusion report](reports/history/phase10_fusion_report.md) — experiment log and parameter disclosure
+- [Final acceptance report](reports/history/final_application_acceptance_report.md) — end-to-end verification checklist
+
+---
+
+## 👤 Author & License
+
+**Sravya Mummana** — [@SravyaMummana2006](https://github.com/SravyaMummana2006) · [Repository](https://github.com/SravyaMummana2006/BioTrace)
+
+Released under the **MIT License** — see [LICENSE](LICENSE).
+
+<div align="center">
+
+**If BIOTrace helps your research or forensics work, consider starring the repo ⭐**
+
+</div>
+
+---
+
+## 📝 Citation
 
 ```bibtex
 @software{Mummana_BIOTrace_2026,
-  author = {Mummana, Sravya},
-  title = {{BIOTrace: Biological Intelligence \& Multimodal Media Authenticity}},
-  url = {https://github.com/SravyaMummana2006/BioTrace},
+  author  = {Mummana, Sravya},
+  title   = {{BIOTrace: Biological Intelligence \& Multimodal Media Authenticity}},
+  url     = {https://github.com/SravyaMummana2006/BioTrace},
   version = {1.0.0},
-  year = {2026}
+  year    = {2026}
 }
 ```
-Or refer to the machine-readable [CITATION.cff](CITATION.cff) file.
+
+Machine-readable metadata: [CITATION.cff](CITATION.cff).

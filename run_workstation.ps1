@@ -1,4 +1,4 @@
-# Start the local FastAPI backend and Java desktop client in one session.
+# Start the local FastAPI backend and the React frontend in one session.
 [CmdletBinding()]
 param()
 
@@ -12,9 +12,9 @@ if (-not $python) {
     throw "BioTrace needs a .venv with the AI engine dependencies. See the Windows setup in README.md."
 }
 
-$maven = Get-Command mvn.cmd -CommandType Application -ErrorAction SilentlyContinue
-if (-not $maven) {
-    throw "BioTrace needs Maven on PATH and a JDK configured via JAVA_HOME or PATH."
+$npm = Get-Command npm.cmd -CommandType Application -ErrorAction SilentlyContinue
+if (-not $npm) {
+    throw "BioTrace needs Node.js and npm on PATH to run the React frontend."
 }
 
 # Use a separate loopback port so an existing backend can stay running.
@@ -27,6 +27,7 @@ try {
 }
 
 $apiUrl = "http://127.0.0.1:$port"
+$clientExitCode = 0
 $previousWorkerThreads = $env:BIOTRACE_WORKER_THREADS
 try {
     if (-not $previousWorkerThreads) {
@@ -39,7 +40,8 @@ try {
 } finally {
     $env:BIOTRACE_WORKER_THREADS = $previousWorkerThreads
 }
-$previousApiUrl = $env:BIOTRACE_API_URL
+
+$previousApiTarget = $env:VITE_API_TARGET
 try {
     Write-Host "Waiting for BioTrace backend at $apiUrl"
     $deadline = [System.Diagnostics.Stopwatch]::StartNew()
@@ -61,20 +63,26 @@ try {
         throw "Timed out waiting for the BioTrace backend."
     }
 
-    $env:BIOTRACE_API_URL = $apiUrl
-    Push-Location (Join-Path $root "java-client")
+    $env:VITE_API_TARGET = $apiUrl
+    Push-Location (Join-Path $root "frontend")
     try {
-        & $maven.Source -q compile exec:java
+        if (-not (Test-Path -LiteralPath "node_modules" -PathType Container)) {
+            Write-Host "Installing frontend dependencies..."
+            & $npm.Source install --include=dev
+        }
+        & $npm.Source run dev -- --open
         $clientExitCode = $LASTEXITCODE
     } finally {
         Pop-Location
     }
 } finally {
-    $env:BIOTRACE_API_URL = $previousApiUrl
-    if (-not $backend.HasExited) {
+    $env:VITE_API_TARGET = $previousApiTarget
+    if ($null -ne $backend -and -not $backend.HasExited) {
         # The Windows virtual environment executable can spawn a child Python process.
         & taskkill.exe /PID $backend.Id /T /F | Out-Null
     }
-    $backend.Dispose()
+    if ($null -ne $backend) {
+        $backend.Dispose()
+    }
 }
 exit $clientExitCode

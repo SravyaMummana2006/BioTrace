@@ -25,6 +25,24 @@ Base URL: `http://127.0.0.1:8000/api/v1`
 
 ---
 
+## 1.1 Media Upload (Web Frontend)
+
+- **Endpoint**: `POST /uploads`
+- **Content-Type**: `multipart/form-data` with a `file` field.
+- **Description**: Stores a browser-selected video under the configured upload directory and returns the absolute server path used by the job, baseline, and multimodal endpoints. Extensions must be in `BIOTRACE_ALLOWED_EXTENSIONS` (plus `.webm`); uploads exceeding `BIOTRACE_MAX_VIDEO_SIZE_MB` are rejected.
+- **Response `201 Created`**:
+```json
+{
+  "video_path": "/absolute/path/to/data/uploads/6590ef44f866_clip.mp4",
+  "file_name": "clip.mp4",
+  "size_bytes": 1048576,
+  "uploaded_at": "2026-11-15T13:16:32.721537+00:00"
+}
+```
+- **Errors**: `400` unsupported extension or empty file, `413` file exceeds size limit.
+
+---
+
 ## 2. Submit Video Analysis Job
 
 - **Endpoint**: `POST /jobs`

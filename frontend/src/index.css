@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink-900 antialiased;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f8f9fa;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-[13px] font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn border-transparent bg-teal text-white hover:bg-teal-hover;
+  }
+  .btn-secondary {
+    @apply btn border-border-strong bg-surface text-ink-900 hover:bg-hover;
+  }
+  .btn-danger {
+    @apply btn border-alert-border bg-surface text-alert hover:bg-alert-bg;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-[13px] text-ink-900 placeholder:text-ink-400 focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal/30;
+  }
+  .mono {
+    @apply font-mono text-xs;
+  }
+}

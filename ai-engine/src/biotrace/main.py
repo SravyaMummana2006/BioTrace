@@ -1,13 +1,16 @@
 """FastAPI Application Entry Point for BIOTrace AI Engine."""
 
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 from typing import AsyncGenerator
 import biotrace  # Initialize environment configurations and MPLCONFIGDIR
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-from biotrace.api.v1 import baseline, health, jobs, multimodal
+from biotrace.api.v1 import baseline, health, jobs, multimodal, uploads
 from biotrace.core.config import get_settings
 from biotrace.core.exceptions import (
     BioTraceBaseException,
@@ -94,8 +97,45 @@ def create_app() -> FastAPI:
     app.include_router(jobs.router, prefix="/api/v1")
     app.include_router(baseline.router, prefix="/api/v1")
     app.include_router(multimodal.router, prefix="/api/v1")
+    app.include_router(uploads.router, prefix="/api/v1")
+
+    # --- Serve the built React frontend (single-origin production mode) ---
+    _mount_frontend(app)
 
     return app
+
+
+def _frontend_dist() -> Path:
+    """Resolves the built frontend directory, allowing an environment override."""
+    configured = os.getenv("BIOTRACE_FRONTEND_DIST")
+    if configured:
+        return Path(configured).resolve()
+    return Path(__file__).resolve().parents[3] / "frontend" / "dist"
+
+
+def _mount_frontend(app: FastAPI) -> None:
+    """Mounts the React build when present without shadowing API or docs routes."""
+    dist = _frontend_dist()
+    index = dist / "index.html"
+    if not index.is_file():
+        return
+
+    assets = dist / "assets"
+    if assets.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+    reserved = frozenset({"api", "docs", "redoc", "openapi.json"})
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str) -> FileResponse:
+        first_segment = full_path.split("/", 1)[0]
+        if first_segment in reserved:
+            raise HTTPException(status_code=404, detail="Not Found")
+        if full_path:
+            candidate = (dist / full_path).resolve()
+            if dist in candidate.parents and candidate.is_file():
+                return FileResponse(candidate)
+        return FileResponse(index)
 
 
 app = create_app()

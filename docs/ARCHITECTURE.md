@@ -1,6 +1,6 @@
 # BIOTrace Architecture & System Design
 
-BIOTrace is engineered as a decoupled, multi-tiered forensic analysis platform combining a high-performance **Python FastAPI** AI backend with a scientific **Java 21 Swing** workstation desktop client.
+BIOTrace is engineered as a decoupled, multi-tier forensic analysis platform combining a high-performance **Python FastAPI** AI backend with a scientific **React + TypeScript** web workstation.
 
 ---
 
@@ -8,21 +8,20 @@ BIOTrace is engineered as a decoupled, multi-tiered forensic analysis platform c
 
 ```mermaid
 flowchart TD
-    subgraph DesktopClient["Java 21 Forensic Workstation (java-client)"]
-        UI["Forensic Studio UI\n(Swing / FlatLaf Dark)"]
-        Waveforms["SignalWaveformPanel\n(JFreeChart Telemetry)"]
-        Orchestrator["AsyncJobOrchestrator\n(ExecutorService Pool)"]
-        SQLiteRepo["SqliteJobRepository\n(JDBC SQLite Audit Store)"]
-        ApiClient["HttpForensicApiClient\n(java.net.http.HttpClient)"]
+    subgraph Frontend["React Forensic Workstation (frontend/)"]
+        UI["Forensic Studio UI\n(React + Tailwind CSS)"]
+        Charts["Signal & Temporal Charts\n(Recharts)"]
+        Hooks["Health / Job Polling Hooks\n(fetch + async polling)"]
+        History["Local Audit History\n(localStorage snapshots)"]
 
-        UI --> Orchestrator
-        UI --> Waveforms
-        Orchestrator --> ApiClient
-        Orchestrator --> SQLiteRepo
+        UI --> Hooks
+        UI --> Charts
+        Hooks --> History
     end
 
     subgraph REST["HTTP / JSON REST Gateway (Port 8000)"]
         API["FastAPI REST Gateway\n(Pydantic v2 Contracts)"]
+        Upload["Upload Endpoint\n(python-multipart -> data/uploads)"]
     end
 
     subgraph Backend["Python AI Engine (ai-engine)"]
@@ -36,47 +35,44 @@ flowchart TD
         end
 
         API --> JobMgr
+        API --> Upload
         JobMgr --> Inspector
         JobMgr --> Visual
         JobMgr --> Phys
         JobMgr --> Fusion
     end
 
-    ApiClient <==>|HTTP POST / GET| API
+    Hooks <==>|HTTP POST / GET / multipart| API
 ```
 
 ---
 
-## 2. Desktop Client Architecture (`java-client/`)
+## 2. React Frontend Architecture (`frontend/`)
 
-The desktop client provides forensic examiners with an interactive, responsive graphical environment tailored for deepfake inspection and physiological telemetry review.
+The web client provides forensic examiners with a responsive, research-grade environment for deepfake inspection and physiological telemetry review in any modern browser.
 
-### 2.1 UI Layer & Theme
-- **UI Framework**: Java Swing augmented with the **FlatLaf Dark** modern look-and-feel.
-- **Theme System (`ForensicTheme.java`)**: Strict cyber-forensic color palette featuring deep surface blues (`#0D1117`, `#161B22`), crisp typography, border styling, and alert color-coding (Cyan for authentic, Amber for warning, Crimson for synthetic manipulation).
-- **Primary Views**:
-  - `ForensicStudioView`: Primary analysis workstation containing video path selectors, real-time job execution buttons, visual baseline cards, physiological feature cards, and the comprehensive multimodal fusion verdict dashboard.
-  - `SignalWaveformPanel`: Interactive physiological telemetry chart powered by **JFreeChart**, rendering remote photoplethysmography (POS vs. CHROM pulse waves) and Eye Aspect Ratio (EAR dynamic trajectory) side-by-side.
-  - `HistoryView`: Chronological audit log displaying previously analyzed videos, stored predictions, and timestamps with full text filtering.
-  - `DiagnosticsView`: Live connectivity, API latency, and PyTorch accelerator status indicator.
+### 2.1 Toolchain
+- **Runtime/build**: Vite + React 18 + TypeScript.
+- **Styling**: Tailwind CSS, with a design-token palette that mirrors the original forensic workstation (deep teal accents, light scientific canvas, restrained success/alert/warning states).
+- **Charts**: Recharts for rPPG waveform telemetry and temporal EAR/visual-score exploration.
+- **Routing**: React Router with four workspace routes.
 
-### 2.2 Concurrency & Asynchronous Job Orchestration
-To prevent UI blocking during heavy video processing and network latency:
-- `JobOrchestrator` interface and `AsyncJobOrchestrator` implementation handle non-blocking execution using Java's `ScheduledExecutorService` and `CompletableFuture`.
-- Background polling monitors asynchronous job progress on the FastAPI backend without freezing the Swing Event Dispatch Thread (EDT).
-- UI callbacks (`SwingUtilities.invokeLater`) ensure thread-safe updates to progress bars, status labels, and waveform panels.
+### 2.2 Application Layers
+- `src/api/client.ts`: typed REST client for health, uploads, jobs, explanations, reports, baseline, and multimodal endpoints. Uploads stream through `XMLHttpRequest` to report real upload progress.
+- `src/api/types.ts`: TypeScript mirrors of the Pydantic contracts (`JobProgress`, `AnalysisResult`, `ModalityVerdict`, `ForensicSignal`, `MultimodalAnalysisReport`, `ForensicReportData`, …).
+- `src/hooks/useHealth.tsx`: single shared health poller driving the header badge and diagnostics tiles.
+- `src/hooks/useJobPolling.ts`: submits/polls `GET /api/v1/jobs/{id}` at ~800 ms until terminal.
+- `src/hooks/useHistory.tsx`: merges backend `GET /api/v1/jobs` with durable `localStorage` snapshots to form the audit trail (replacing the former SQLite store).
+- `src/lib/verdict.ts`: ports the multimodal verdict-derivation rules so visual-only, fusion, inconclusive, and unassessed cases stay scientifically distinct.
 
-### 2.3 Persistence & Audit Trail
-- **Database**: Local embedded SQLite database via **JDBC** (`SqliteJobRepository.java`).
-- **Schema Management**: Automatic table creation on startup with migration guards.
-- **Transactional Safety**: Parameterized queries prevent SQL injection and ensure reliable local persistence of forensic verdicts, execution timestamps, and video metadata.
+### 2.3 Primary Views
+- **Forensic Studio**: upload/dropzone ingestion, modality selection, pipeline execution with live stage/progress, concurrent three-model multimodal report, confidence cards, waveform telemetry, and verdict synthesis.
+- **Explainability & Reports**: loads structured explanations plus Grad-CAM status, renders the temporal evidence explorer, and exports deterministic JSON/PDF case reports.
+- **Audit Trail & History**: filterable table of cases with status badges, UUID copy, and direct navigation into a case.
+- **Engine Diagnostics**: connectivity, latency, CUDA/worker telemetry, and supported-modality registry.
 
-### 2.4 Modern Java 21 Idioms
-The codebase leverages modern language constructs introduced in Java 17 through 21:
-- **Records**: Immutable data contracts for DTOs (`AnalysisResultRecord`, `MultimodalPredictionRecord`, `JobStatusRecord`).
-- **Pattern Matching**: Type-safe unwrapping of polymorphic job results and exception handling.
-- **Switch Expressions**: Exhaustive state dispatch for job status badges (`PENDING`, `RUNNING`, `COMPLETED`, `FAILED`).
-- **HTTP Client**: Built-in non-blocking `java.net.http.HttpClient` with asynchronous reactive handlers.
+### 2.4 Ingestion Model
+Browsers cannot supply server-side filesystem paths, so the client performs a multipart upload to `POST /api/v1/uploads`. The backend stores the file under `ai-engine/data/uploads/` and returns an absolute `video_path`, which is then passed unchanged to the existing job, baseline, and multimodal endpoints.
 
 ---
 
@@ -86,9 +82,9 @@ The backend is built with **FastAPI** and structured modularly for scalable mode
 
 ```
 ai-engine/src/biotrace/
-├── main.py                          # FastAPI factory (create_app)
+├── main.py                          # FastAPI factory (create_app) + optional SPA hosting
 ├── core/
-│   ├── config.py                    # Environment settings and hardware paths
+│   ├── config.py                    # Environment settings, upload/cache paths
 │   └── exceptions.py                # Typed domain exceptions
 ├── domain/
 │   ├── models.py                    # Pydantic v2 schemas and validation contracts
@@ -99,38 +95,41 @@ ai-engine/src/biotrace/
 ├── visual_detection/
 │   └── baseline_service.py          # Phase 6 EfficientNet-B0 inference engine
 ├── multimodal/
-│   ├── feature_extractor.py         # 10-feature physiological pipeline
-│   ├── fusion_service.py            # Phase 10 multimodal fusion orchestrator
-│   └── schema.py                    # Multimodal API schemas
+│   └── multimodal_service.py        # Phase 10 multimodal fusion orchestrator
 └── api/v1/
     ├── health.py                    # Engine health and GPU availability
+    ├── uploads.py                   # Browser media upload -> data/uploads
     ├── baseline.py                  # Direct visual baseline prediction
     ├── multimodal.py                # Multimodal fusion prediction
     └── jobs.py                      # Asynchronous job submission & polling
 ```
 
 ### 3.1 REST API Gateway
-All requests are validated through Pydantic v2 schemas with comprehensive field validation:
-- `POST /api/v1/baseline/predict`: Accepts a local video path, uniformly samples 10 frames, resizes to 224×224, applies ImageNet normalization, passes frames through EfficientNet-B0, and computes video-level mean-logit pooling.
-- `POST /api/v1/multimodal/predict`: Runs both the visual baseline and the 10-feature physiological pipeline, standardizes features, and passes them to the L2-regularized logistic regression model.
-- `POST /api/v1/jobs` & `GET /api/v1/jobs/{job_id}`: Standard asynchronous execution endpoint for lengthy video analyses.
+- `POST /api/v1/uploads`: Accepts `multipart/form-data`, validates extension and size, stores the video, and returns its server-side path.
+- `POST /api/v1/baseline/predict`: Uniformly samples 10 frames, resizes to 224×224, applies ImageNet normalization, runs EfficientNet-B0, and computes video-level mean-logit pooling.
+- `POST /api/v1/multimodal/analyze`: Runs the visual baseline, the 10-feature physiological pipeline, and the L2-regularized logistic-regression fusion.
+- `POST /api/v1/jobs` & `GET /api/v1/jobs/{job_id}`: Asynchronous execution endpoint for lengthy video analyses.
 - `GET /api/v1/health`: Returns system uptime, active jobs, PyTorch version, and hardware execution device (CPU/CUDA).
+- `GET /api/v1/jobs/{job_id}/explanation`, `/report/json`, `/report/pdf`, `/visual-explanation`: Explainability and report export.
 
-### 3.2 Video Inspection & Validation (`VideoInspector`)
+### 3.2 Static Frontend Hosting
+When `frontend/dist` exists (after `npm run build`), `create_app()` mounts the built assets and serves the SPA for non-API routes, enabling a single-origin production deployment. API, docs, and OpenAPI routes always take precedence.
+
+### 3.3 Video Inspection & Validation (`VideoInspector`)
 Before any frame is passed to machine learning models, `VideoInspector` performs rigorous container checks using OpenCV:
-- Verification of container readability and format compatibility (`.mp4`, `.avi`, `.mov`).
+- Verification of container readability and format compatibility (`.mp4`, `.avi`, `.mov`, `.mkv`).
 - Validation of frame count, frame rate (FPS), and spatial resolution.
 - Frame decodability checks to guard against corrupted video streams.
 
-### 3.3 Inference Engines
+### 3.4 Inference Engines
 1. **Visual Baseline Service**:
    - Model: EfficientNet-B0 initialized from Torchvision weights and fine-tuned on the HiDF Protocol C dataset.
    - Strategy: Uniform sampling of $K=10$ frames across the video duration.
    - Pooling: Video-level mean-logit pooling:
      $$\bar{z} = \frac{1}{K} \sum_{k=1}^K z_k, \quad P(\text{Fake}) = \sigma(\bar{z})$$
 2. **Physiological Feature Extractor**:
-   - Facial Kinematics: Computes Eye Aspect Ratio (EAR) trajectories across frames using 6 landmarks per eye via MediaPipe FaceMesh. Extracts velocity, standard deviation, and maximum opening speed.
-   - Remote Photoplethysmography (rPPG): Extracts subcutaneous blood volume pulse using CHROM (Chrominance-based) and POS (Plane-Orthogonal-to-Skin) algorithms across forehead and cheek skin regions. Computes cross-method correlation, SNR, and dominant peak frequency.
+   - Facial Kinematics: Computes Eye Aspect Ratio (EAR) trajectories using MediaPipe FaceMesh, then extracts velocity, standard deviation, and maximum opening speed.
+   - Remote Photoplethysmography (rPPG): Extracts blood volume pulse using CHROM and POS across forehead and cheek regions; computes cross-method correlation, SNR, and dominant peak frequency.
    - Bilateral Asymmetry: Quantifies inter-ocular blink disparity.
 3. **Multimodal Fusion Engine**:
    - Model: L2-regularized Logistic Regression classifier fit on the Protocol C training split.
@@ -145,28 +144,36 @@ Before any frame is passed to machine learning models, `VideoInspector` performs
 sequenceDiagram
     autonumber
     actor Examiner as Forensic Examiner
-    participant UI as ForensicStudioView
-    participant Orchestrator as AsyncJobOrchestrator
-    participant Client as HttpForensicApiClient
+    participant UI as Forensic Studio (React)
+    participant Client as Typed REST Client
     participant API as FastAPI Gateway
-    participant Engine as MultimodalInferenceService
-    participant SQLite as SqliteJobRepository
+    participant Engine as Multimodal Forensic Service
+    participant History as localStorage Audit
 
-    Examiner->>UI: Select Video & Click "Run Multimodal Analysis"
-    UI->>UI: Disable inputs & Show Progress Bar
-    UI->>Orchestrator: submitMultimodalJob(videoPath)
-    Orchestrator->>Client: predictMultimodalAsync(videoPath)
-    Client->>API: POST /api/v1/multimodal/predict
-    API->>Engine: run_inference(video_path)
+    Examiner->>UI: Drop video & click "Execute Forensic Pipeline"
+    UI->>Client: uploadVideo(file)
+    Client->>API: POST /api/v1/uploads (multipart)
+    API-->>Client: { video_path }
+    UI->>Client: submitJob(video_path, modalities)
+    Client->>API: POST /api/v1/jobs
+    API-->>UI: { job_id }
+    UI->>Client: analyzeMultimodal(video_path, job_id)
+    Client->>API: POST /api/v1/multimodal/analyze
+    API->>Engine: analyze_video_full(video_path)
     Engine->>Engine: Sample 10 frames -> EfficientNet-B0 (Mean Logit)
     Engine->>Engine: Extract 10 Physiological Features (MediaPipe + rPPG)
     Engine->>Engine: Standardize & Logistic Regression Fusion
-    Engine-->>API: MultimodalAnalysisResponse
-    API-->>Client: 200 OK (JSON payload)
-    Client-->>Orchestrator: MultimodalPredictionRecord
-    Orchestrator->>SQLite: saveJob(record)
-    Orchestrator-->>UI: SwingUtilities.invokeLater(displayResult)
-    UI->>UI: Render Decision Badges, Radar Chart & Confidence
-    UI->>UI: Render Waveform Telemetry in SignalWaveformPanel
-    Examiner->>UI: Review Forensic Verdict & Provenance Metadata
+    Engine-->>API: MultimodalAnalysisReport
+    API-->>UI: 200 OK (JSON payload)
+    UI->>Client: poll GET /api/v1/jobs/{id}
+    Client-->>UI: progress / stage / result
+    UI->>History: persist case snapshot
+    UI->>UI: Render verdict banner, model cards, waveform & report
 ```
+
+---
+
+## 5. Persistence & Audit Trail
+- **Backend jobs**: In-memory `JobManager` store (fast, ephemeral).
+- **Frontend audit history**: `localStorage['biotrace.history.v1']` retains case snapshots across restarts, merged with `GET /api/v1/jobs` when the engine is online.
+- **Exports**: Deterministic JSON and vector PDF reports are generated by the backend and downloaded directly by the browser.

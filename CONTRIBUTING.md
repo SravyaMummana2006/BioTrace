@@ -16,8 +16,7 @@ BIOTrace adheres to rigorous scientific standards, strict protocol validation (z
 
 ## 2. Development Prerequisites
 
-- **Java**: JDK 21 LTS or higher (JDK 26 tested with Java 21 bytecode compliance).
-- **Maven**: Apache Maven 3.9+ (or use the repository script `.\scripts\run_mvn.ps1` on Windows).
+- **Node.js**: Node.js 18+ with `npm`.
 - **Python**: Python 3.11 or 3.12 with `pip`.
 - **Operating System**: Cross-platform (Windows 11, macOS, Ubuntu 22.04+).
 
@@ -43,13 +42,11 @@ BIOTrace adheres to rigorous scientific standards, strict protocol validation (z
    pip install -r requirements.txt
    ```
 
-3. **Java Client Build**:
+3. **Frontend Setup**:
    ```bash
-   cd ../java-client
-   # Using Maven or the Windows helper script:
-   mvn clean compile
-   # or
-   ..\scripts\run_mvn.ps1 -f pom.xml clean compile
+   cd ../frontend
+   npm install --include=dev
+   npm run typecheck
    ```
 
 ---
@@ -63,14 +60,12 @@ BIOTrace adheres to rigorous scientific standards, strict protocol validation (z
 - All deep learning layers must explicitly handle tensor device placement (`cpu` / `cuda`).
 - Write unit tests under `ai-engine/tests/` using **pytest**.
 
-### Java (`java-client/`)
-- Adhere to modern **Java 21** idioms:
-  - Prefer immutable `record` types for data transfer objects (DTOs) and domain events.
-  - Use pattern matching for `instanceof` and switch expressions.
-  - Utilize text blocks `"""..."""` for structured queries or JSON templates.
-  - Use `java.net.http.HttpClient` for non-blocking HTTP operations.
-- UI styling must adhere to `ForensicTheme.java` and **FlatLaf Dark** design conventions.
-- Write tests under `java-client/src/test/` using **JUnit 5**.
+### TypeScript / React (`frontend/`)
+- Use **TypeScript** with strict mode; avoid `any` and keep API types in `src/api/types.ts`.
+- Keep network access inside `src/api/client.ts` and shared state in hooks (`src/hooks/`).
+- Follow the existing Tailwind design tokens for forensic colors, spacing, and card surfaces.
+- Prefer small, presentational components under `src/components/` and route views under `src/views/`.
+- Write tests under `src/test/` using **Vitest** and **Testing Library**.
 
 ---
 
@@ -78,18 +73,18 @@ BIOTrace adheres to rigorous scientific standards, strict protocol validation (z
 
 Before opening a pull request, verify that all test suites pass with zero regressions:
 
-### Python Test Suite (301 Tests)
+### Python Test Suite (306 Tests)
 ```bash
 cd ai-engine
 pytest tests -v
 ```
 
-### Java Test Suite (43 Tests)
+### Frontend Test & Build
 ```bash
-cd java-client
-mvn test
-# Or on Windows:
-..\scripts\run_mvn.ps1 -f pom.xml test
+cd frontend
+npm run typecheck
+npm run build
+npm test
 ```
 
 ---
