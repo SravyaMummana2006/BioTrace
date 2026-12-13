@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧬 BIOTrace
+# 🧬 BIOTRACE
 
 **Biological Intelligence & Multimodal Media Authenticity**
 
