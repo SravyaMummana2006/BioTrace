@@ -1,10 +1,8 @@
-<div align="center">
-
-# 🧬 BIOTRACE
+# 🧬 BIOTrace
 
 **Biological Intelligence & Multimodal Media Authenticity**
 
-_Detect synthetic and manipulated facial media with physiology, not just pixels._
+*Detect synthetic and manipulated facial media with physiology, not just pixels.*
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -13,18 +11,17 @@ _Detect synthetic and manipulated facial media with physiology, not just pixels.
 [![Python](https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0F766E.svg)](CONTRIBUTING.md)
 [![Status](https://img.shields.io/badge/status-research%20grade-0F766E.svg)](#-scientific-integrity)
 
-**[Quick Start](#-quick-start)** · **[Run It](#-run-it-your-way)** · **[How It Works](#-how-it-works)** · **[Results](#-empirical-benchmarks)** · **[Docs](#-documentation)**
-
-</div>
+**[Quick Start](#-quick-start)** · **[Run It](#-run-it-your-way)** · **[How It Works](#-how-it-works)** · **[Results](#-empirical-benchmarks)** · **[Documentation](#-documentation)**
 
 ---
 
-> **BIOTrace** is an open-source biological intelligence and multimodal media authenticity platform for detecting deepfakes, face swaps, and generative diffusion. It fuses a convolutional visual model with **remote photoplethysmography (rPPG)** and **facial kinematic dynamics** under strict, zero-leakage bipartite actor isolation — because generative models fake pixels well, but they struggle to fake a pulse.
+> **BIOTrace** is an open-source biological intelligence and multimodal media authenticity platform for investigating deepfakes, face swaps, and generative manipulation. It combines a convolutional visual model with **remote photoplethysmography (rPPG)** and **facial kinematic dynamics** using identity-isolated evaluation protocols.
+>
+> The central research question is whether physiological signals and facial dynamics provide complementary evidence beyond conventional pixel-based detection.
 
 ---
 
@@ -36,6 +33,7 @@ _Detect synthetic and manipulated facial media with physiology, not just pixels.
 | 🚀 | [Quick Start](#-quick-start) |
 | 💻 | [Run It Your Way](#-run-it-your-way) |
 | 🧠 | [How It Works](#-how-it-works) |
+| 🔬 | [Scientific Integrity](#-scientific-integrity) |
 | 📊 | [Empirical Benchmarks](#-empirical-benchmarks) |
 | 🖼 | [Screenshots](#-screenshots) |
 | 🧰 | [Tech Stack](#-tech-stack) |
@@ -53,62 +51,133 @@ _Detect synthetic and manipulated facial media with physiology, not just pixels.
 | | Capability |
 | :-: | :--- |
 | 🔬 | **Three-model pipeline** — EfficientNet-B0 visual baseline, Random Forest physiological baseline, and L2-regularized logistic-regression fusion. |
-| 💓 | **Physiology-aware** — rPPG blood-volume pulse (CHROM/POS), EAR blink kinematics, and bilateral asymmetry. |
-| 🖥️ | **Forensic Studio** — React + TypeScript workstation with upload, live progress, waveform telemetry, and verdict synthesis. |
-| 📊 | **Explainability** — deterministic modality breakdowns, temporal evidence charts, and JSON/PDF case reports. |
-| 🗂️ | **Audit trail** — browser-persisted case history reconciled with the live engine. |
-| 🔒 | **Scientific guardrails** — uncalibrated scores are labeled as such; reports never claim binary guilt or innocence. |
+| 💓 | **Physiology-aware analysis** — rPPG blood-volume pulse estimation using CHROM/POS, EAR blink kinematics, and bilateral facial asymmetry. |
+| 🖥️ | **Forensic Studio** — React and TypeScript workstation with media upload, processing progress, waveform telemetry, and evidence presentation. |
+| 📊 | **Explainability** — Modality-level evidence breakdowns, temporal charts, and case-report generation. |
+| 🗂️ | **Audit history** — Browser-persisted case history with reconciliation against the analysis engine. |
+| 🔒 | **Scientific guardrails** — Uncalibrated scores are explicitly identified; reports distinguish measured evidence from unavailable evidence. |
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Clone
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/SravyaMummana2006/BioTrace.git
 cd BioTrace
 ```
 
-> No Git? Use **Code → Download ZIP** on GitHub, then unzip and `cd BioTrace`.
+Alternatively, select **Code → Download ZIP** on GitHub and extract the repository.
 
 ### 2. Prerequisites
 
 | Tool | Version | Needed for |
 | :--- | :--- | :--- |
-| 🐍 **Python** | 3.11 – 3.13 | AI engine |
-| 🟢 **Node.js + npm** | 18+ | React workstation |
-| 🧰 **Git** | any | cloning / updates |
+| 🐍 Python | 3.11–3.13 | AI engine |
+| 🟢 Node.js + npm | 18+ | React workstation |
+| 🧰 Git | Any recent version | Cloning and updates |
 
-### 3. One-time setup
+### 3. Install dependencies
 
-**macOS / Linux**
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r ai-engine/requirements.txt
-.venv/bin/python scripts/download_models.py
-npm --prefix frontend install --include=dev
-```
+The backend uses a dedicated virtual environment inside `ai-engine/`. This is the environment used by the backend launcher.
 
 **Windows (PowerShell)**
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r ai-engine/requirements.txt
-.\.venv\Scripts\python.exe scripts/download_models.py
+# Create the backend environment
+py -3.11 -m venv ai-engine\.venv
+
+# Install backend dependencies
+ai-engine\.venv\Scripts\python.exe -m pip install --upgrade pip
+ai-engine\.venv\Scripts\python.exe -m pip install -r ai-engine\requirements.txt
+
+# Ensure FastAPI multipart uploads are supported
+ai-engine\.venv\Scripts\python.exe -m pip install python-multipart
+
+# Download required model assets
+ai-engine\.venv\Scripts\python.exe scripts\download_models.py
+
+# Install frontend dependencies
 npm --prefix frontend install --include=dev
 ```
-
-> 💡 `--include=dev` guarantees Vite and TypeScript install even if `NODE_ENV=production` is set in your shell.
-
-### 4. Launch
 
 **macOS / Linux**
 
 ```bash
-./run_workstation.sh
+# Create the backend environment
+python3.11 -m venv ai-engine/.venv
+
+# Install backend dependencies
+ai-engine/.venv/bin/python -m pip install --upgrade pip
+ai-engine/.venv/bin/python -m pip install -r ai-engine/requirements.txt
+
+# Ensure FastAPI multipart uploads are supported
+ai-engine/.venv/bin/python -m pip install python-multipart
+
+# Download required model assets
+ai-engine/.venv/bin/python scripts/download_models.py
+
+# Install frontend dependencies
+npm --prefix frontend install --include=dev
 ```
+
+> **Note:** `python-multipart` is required by FastAPI for multipart/form-data upload endpoints. It should also be included in `ai-engine/requirements.txt` to make fresh installations reproducible without a separate installation command.
+
+### 4. Launch the application
+
+The development setup uses two processes: the FastAPI backend and the React frontend.
+
+Follow the instructions in [Run It Your Way](#-run-it-your-way) to start both.
+
+---
+
+## 💻 Run It Your Way
+
+### Option A — Manual development (recommended for development)
+
+Start the backend and frontend in separate terminals.
+
+**Terminal 1 — AI engine**
+
+Windows PowerShell:
+
+```powershell
+cd ai-engine
+.\.venv\Scripts\python.exe -m uvicorn biotrace.main:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+macOS / Linux:
+
+```bash
+cd ai-engine
+./.venv/bin/python -m uvicorn biotrace.main:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+The backend API will be available at:
+
+- API: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+- Health endpoint: http://127.0.0.1:8000/api/v1/health
+
+**Terminal 2 — React workstation**
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open:
+
+**http://localhost:5173/**
+
+The Vite development server proxies `/api` requests to the backend at `127.0.0.1:8000`.
+
+Keep both terminals running while using the application.
+
+### Option B — Repository launch scripts
+
+The repository also includes platform-specific launcher scripts:
 
 **Windows**
 
@@ -116,80 +185,85 @@ npm --prefix frontend install --include=dev
 .\run_workstation.bat
 ```
 
-The launcher picks a free port, starts the FastAPI engine, waits for the health check, and opens the React workstation in your browser. Close the dev server (or press `Ctrl+C`) to stop both.
-
-> ⏱️ First launch downloads nothing extra if models are present; model inference initializes lazily.
-
----
-
-## 💻 Run It Your Way
-
-### Option A — One command (recommended)
+**macOS / Linux**
 
 ```bash
-./run_workstation.sh        # macOS / Linux
-.\run_workstation.bat       # Windows
+./run_workstation.sh
 ```
 
-### Option B — Manual development (two terminals)
+For backend-only startup on Windows:
 
-```bash
-# Terminal 1 — AI engine
-BIOTRACE_WORKER_THREADS=1 .venv/bin/python -m uvicorn biotrace.main:create_app \
-  --factory --app-dir ai-engine/src --host 127.0.0.1 --port 8000
-
-# Terminal 2 — React dev server (proxies /api -> :8000)
-cd frontend
-npm run dev
+```powershell
+.\run_backend.ps1
 ```
 
-Open **http://localhost:5173**. The Vite proxy forwards `/api/*` to the engine.
+The backend launcher uses the Python environment under `ai-engine/.venv` when available.
 
-### Option C — Production, single origin (one URL)
+### Option C — Production build
+
+Build the React application:
 
 ```bash
 npm --prefix frontend run build
-.venv/bin/python -m uvicorn biotrace.main:create_app \
-  --factory --app-dir ai-engine/src --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:8000** — FastAPI serves the built SPA and the API together.
+Start the FastAPI application:
 
-> 🌐 Want it on your LAN? Swap `--host 127.0.0.1` for `--host 0.0.0.0` and open `http://<your-ip>:8000`.
-> 🔌 Point the dev server at another backend with `VITE_API_TARGET=http://127.0.0.1:PORT npm run dev`.
+**Windows**
+
+```powershell
+cd ai-engine
+.\.venv\Scripts\python.exe -m uvicorn biotrace.main:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+**macOS / Linux**
+
+```bash
+cd ai-engine
+./.venv/bin/python -m uvicorn biotrace.main:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+If the production application is configured to serve the built frontend, it can be accessed through the backend origin:
+
+http://127.0.0.1:8000
+
+> To expose the development server on your local network, configure the host appropriately and ensure your firewall permits access. Avoid exposing the backend publicly without appropriate security controls.
 
 ---
 
 ## 🧠 How It Works
 
+BIOTrace combines visual, physiological, and facial-dynamics evidence to investigate media authenticity.
+
 ```mermaid
 flowchart TD
-    subgraph WebClient["React Forensic Workstation (frontend)"]
-        UI["Forensic Studio UI\n(React + Tailwind CSS)"]
-        Charts["Signal & Temporal Charts\n(Recharts)"]
-        Hooks["Health & Job Polling\n(Async Hooks)"]
-        History["Audit History\n(localStorage Snapshots)"]
-        ApiClient["Typed REST Client\n(fetch + multipart upload)"]
-
+    subgraph WebClient["React Forensic Workstation"]
+        UI["Forensic Studio UI"]
+        Charts["Signal and Temporal Charts"]
+        Hooks["Health and Job Polling"]
+        History["Audit History"]
+        ApiClient["Typed REST Client"]
+        
         UI --> Hooks
         UI --> Charts
         Hooks --> History
         Hooks --> ApiClient
     end
 
-    subgraph REST["REST API Gateway (Port 8000)"]
-        Gateway["FastAPI Gateway\n(Pydantic v2 Schemas)"]
-        Uploads["Upload Endpoint\n(data/uploads)"]
+    subgraph REST["FastAPI REST API"]
+        Gateway["FastAPI Gateway"]
+        Uploads["Media Upload Endpoint"]
     end
 
-    subgraph Backend["Python AI Engine (ai-engine)"]
-        JobMgr["JobManager\n(ThreadPoolExecutor)"]
-        Inspector["VideoInspector\n(OpenCV Container & Integrity)"]
+    subgraph Backend["Python AI Engine"]
+        JobMgr["Job Manager"]
+        Inspector["Video Inspector"]
 
         subgraph Subsystems["Inference Engines"]
-            Visual["Visual Baseline Service\n(EfficientNet-B0, Mean-Logit)"]
-            Phys["Physiological Extractor\n(MediaPipe + CHROM/POS rPPG)"]
-            Fusion["Multimodal Fusion Service\n(Logistic Regression)"]
+            Visual["Visual Baseline - EfficientNet-B0"]
+            Phys["Physiological Extractor - CHROM/POS"]
+            Dynamics["Facial Dynamics - EAR"]
+            Fusion["Multimodal Fusion"]
         end
 
         Gateway --> JobMgr
@@ -197,58 +271,93 @@ flowchart TD
         JobMgr --> Inspector
         JobMgr --> Visual
         JobMgr --> Phys
-        JobMgr --> Fusion
+        JobMgr --> Dynamics
+        Visual --> Fusion
+        Phys --> Fusion
+        Dynamics --> Fusion
     end
 
-    ApiClient <==>|HTTP POST / GET / multipart| Gateway
+    ApiClient <--> Gateway
 ```
 
-**The pipeline in one breath:** upload a video → sample 10 frames for the visual baseline → extract 10 physiological features (EAR kinematics, rPPG chromatic consistency, bilateral asymmetry) → fuse standardized probabilities → render a verdict, telemetry, and an explainable report.
+### Analysis pipeline
 
-### 🧪 Scientific integrity
+1. **Media upload:** A video is submitted through the React workstation.
+2. **Video inspection:** The backend validates the uploaded media and extracts frames.
+3. **Visual analysis:** An EfficientNet-B0 model evaluates visual evidence.
+4. **Physiological analysis:** The system extracts rPPG and facial-dynamics features, including blink-related EAR measurements and bilateral asymmetry.
+5. **Evidence fusion:** The visual and physiological baselines are combined using a logistic-regression fusion model.
+6. **Report generation:** The workstation presents modality-level evidence, processing information, and an explainable analysis report.
 
-- Scores are **uncalibrated heuristics**, not legal or clinical proof.
-- Physiological consistency ≠ authenticity; unusual physiology ≠ manipulation.
-- Protocol C splits are frozen and **identity-isolated** (zero leakage between train/validation/test).
-- Reports explicitly separate what was measured from what could not be measured.
+The pipeline is designed to make evidence and limitations visible rather than presenting a single score without context.
 
-See [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) and [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md).
+---
+
+## 🔬 Scientific Integrity
+
+BIOTrace is an experimental research platform, not a certified forensic instrument.
+
+- Model scores are **uncalibrated estimates**, not legal or clinical proof.
+- Physiological consistency does not establish authenticity.
+- Unusual physiological measurements do not establish manipulation.
+- Identity-isolated evaluation is used to reduce subject leakage across train, validation, and test partitions.
+- Reports distinguish between evidence that was measured and evidence that could not be reliably obtained.
+- Short video duration limits the frequency resolution available for rPPG analysis.
+
+The system should be treated as an evidence-assistance and research tool, not as an independent authority on authenticity.
+
+See:
+
+- [Research Methodology](docs/RESEARCH_METHODOLOGY.md)
+- [Results and Limitations](docs/RESULTS_AND_LIMITATIONS.md)
 
 ---
 
 ## 📊 Empirical Benchmarks
 
-Evaluated on **HiDF** under **Protocol C**:
+Evaluated on **HiDF under Protocol C**.
 
-- **Frozen manifest SHA-256**: `c15300c15ca78fb58ab16d8f01549534dffb05fb9d75664ac14b2d12c0af06b7`
-- **Bipartite actor isolation**: train $N = 6{,}106$, validation $N = 1{,}308$, test $N = 1{,}308$ — zero identity overlap
-- **Held-out test set**: 654 authentic + 654 manipulated videos
+### Evaluation setup
 
-| Model | Threshold ($\theta$) | ROC-AUC (95% CI) | PR-AUC | Accuracy | Precision | Recall | F1 | EER | Brier |
+- **Frozen manifest SHA-256:** `c15300c15ca78fb58ab16d8f01549534dffb05fb9d75664ac14b2d12c0af06b7`
+- **Bipartite actor isolation:** Train N = 6,106; validation N = 1,308; test N = 1,308.
+- **Identity overlap:** Zero across the three partitions.
+- **Held-out test set:** 654 authentic and 654 manipulated videos.
+
+### Model performance
+
+| Model | Threshold (optimized / 0.5000) | ROC-AUC (95% CI) | PR-AUC | Accuracy (optimized / 0.5000) | Precision (optimized / 0.5000) | Recall (optimized / 0.5000) | F1 (optimized / 0.5000) | EER | Brier |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Visual Baseline**<br>*(Phase 6 EfficientNet-B0)* | $0.5343^*$<br>$0.5000$ | $0.7821$<br>$(0.7571, 0.8054)$ | $0.7550$ | $71.64\%$<br>$72.25\%$ | $0.7180$<br>$0.6969$ | $0.7125$<br>$0.7875$ | $0.7153$<br>$0.7394$ | $28.13\%$ | $0.1991$ |
-| **Physiological Baseline**<br>*(Phase 9 Random Forest)* | $0.5128^*$<br>$0.5000$ | $0.6267$<br>$(0.5975, 0.6581)$ | $0.6117$ | $58.33\%$<br>$57.95\%$ | $0.5832$<br>$0.5737$ | $0.5841$<br>$0.6193$ | $0.5837$<br>$0.5956$ | $41.67\%$ | $0.2380$ |
-| **Multimodal Fusion**<br>*(Phase 10 Logistic Regression)* | $\mathbf{0.4999^*}$<br>$0.5000$ | $\mathbf{0.7952}$<br>$\mathbf{(0.7713, 0.8188)}$ | $\mathbf{0.7799}$ | $\mathbf{72.17\%}$<br>$72.09\%$ | $\mathbf{0.7224}$<br>$0.7220$ | $\mathbf{0.7202}$<br>$0.7187$ | $\mathbf{0.7213}$<br>$0.7203$ | $\mathbf{27.83\%}$ | $\mathbf{0.1866}$ |
+| **Visual Baseline** (EfficientNet-B0) | 0.5343 / 0.5000 | 0.7821 (0.7571, 0.8054) | 0.7550 | 71.64% / 72.25% | 0.7180 / 0.6969 | 0.7125 / 0.7875 | 0.7153 / 0.7394 | 28.13% | 0.1991 |
+| **Physiological Baseline** (Random Forest) | 0.5128 / 0.5000 | 0.6267 (0.5975, 0.6581) | 0.6117 | 58.33% / 57.95% | 0.5832 / 0.5737 | 0.5841 / 0.6193 | 0.5837 / 0.5956 | 41.67% | 0.2380 |
+| **Multimodal Fusion** (Logistic Regression) | **0.4999 / 0.5000** | **0.7952 (0.7713, 0.8188)** | **0.7799** | **72.17% / 72.09%** | **0.7224 / 0.7220** | **0.7202 / 0.7187** | **0.7213 / 0.7203** | **27.83%** | **0.1866** |
 
-$^*$ *Operating threshold optimized strictly on the validation partition.*
+*The first value in threshold and classification metric columns is the validation-optimized operating point; the second is the fixed 0.5000 operating point.*
 
-**Takeaways**
+### Key observations
 
-- Fusion improves ROC-AUC by **+0.0132** and PR-AUC by **+0.0249**, with Brier score **0.1991 → 0.1866**.
-- Bootstrap $B = 10{,}000$ gives $\Delta\text{ROC-AUC}$ 95% CI $[-0.0007, +0.0274]$ ($p = 0.969$ one-tailed) — **modest, not statistically decisive**.
-- Physiology recovered **104 of 224** visual-failure cases (net $+7$).
-- ~2.96 s clips impose a Rayleigh resolution of $\Delta f \approx 0.338\,\text{Hz} \approx 20.3\,\text{BPM}$ — treat rPPG as exploratory, not clinical.
+- Multimodal fusion improves ROC-AUC by **+0.0132** over the visual baseline.
+- PR-AUC improves by **+0.0249**.
+- Brier score changes from **0.1991 to 0.1866**.
+- Bootstrap evaluation with B = 10,000 gives a ΔROC-AUC 95% CI of **[-0.0007, +0.0274]** and one-tailed p = 0.969.
+- The improvement is modest and not statistically decisive under this analysis.
+- Physiological evidence recovered 104 of 224 visual-failure cases, with a net gain of seven cases.
+- For approximately 2.96-second clips, the Rayleigh frequency resolution is approximately 0.338 Hz (20.3 BPM). This makes short-clip rPPG exploratory rather than clinically reliable.
+
+These results are specific to the reported dataset, evaluation protocol, and experimental setup. They should not be interpreted as guarantees of performance on arbitrary real-world videos.
+
+For full methodology and experimental disclosures, see [RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md).
 
 ---
 
 ## 🖼 Screenshots
 
+The repository contains historical captures from the earlier Java desktop client.
+
 <details>
 <summary><b>Legacy desktop-client captures (historical reference)</b></summary>
 
-<br>
-
-These images show the previous Java desktop client and are kept for provenance. The current frontend is the React workstation described above.
+These images are retained for project history and provenance. The current application interface is the React-based Forensic Studio.
 
 **Authentic sample**
 
@@ -260,45 +369,76 @@ These images show the previous Java desktop client and are kept for provenance. 
 
 </details>
 
+*Current React workstation screenshots can be added here as the interface evolves.*
+
 ---
 
 ## 🧰 Tech Stack
 
-| Layer | Stack |
+| Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 18 · TypeScript 5 · Vite 5 · Tailwind CSS 3.4 · Recharts 2 · React Router 6 |
-| **Backend** | FastAPI 0.110+ · Uvicorn · Pydantic v2 |
-| **ML / CV** | PyTorch 2.2+ · Torchvision · scikit-learn · MediaPipe 1.2+ · OpenCV · SciPy · NumPy |
-| **Storage** | In-memory job store · browser `localStorage` history · `ai-engine/data/uploads` |
-| **Testing** | pytest (backend) · Vitest + Testing Library (frontend) |
+| **Backend** | FastAPI · Uvicorn · Pydantic v2 |
+| **Machine Learning / CV** | PyTorch · Torchvision · scikit-learn · MediaPipe · OpenCV · SciPy · NumPy |
+| **Visual Detection** | EfficientNet-B0 |
+| **Physiological Analysis** | rPPG · CHROM/POS · EAR blink kinematics |
+| **Fusion** | L2-regularized Logistic Regression |
+| **Storage** | In-memory job store · Browser localStorage · Backend upload storage |
+| **Testing** | pytest · Vitest · Testing Library |
 
 ---
 
 ## 🧪 Testing
 
-**Backend**
+### Backend
 
 ```bash
 cd ai-engine
 python -m pytest tests -q
 ```
 
-**Frontend**
+Use the backend virtual environment's Python when running tests:
+
+**Windows**
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+**macOS / Linux**
+
+```bash
+./.venv/bin/python -m pytest tests -q
+```
+
+### Frontend
 
 ```bash
 cd frontend
+
 npm run typecheck
 npm run build
 npm test
 ```
 
+### Verified results and notes
+
 <details>
-<summary><b>Verified results & notes</b></summary>
+<summary><b>Verification details</b></summary>
 
-<br>
+**Frontend**
 
-- **Python** (macOS Apple Silicon, Python 3.13, MediaPipe 1.2.3): **306 passed, 8 skipped, 7 failed**. The 7 failures require uncommitted HiDF research artifacts (extracted videos, fusion score caches, Phase 8/9 feature inputs).
-- **Frontend**: typecheck, production build, and **34 Vitest tests** covering API error mapping/upload, polling retry/reset, history reconciliation, verdict derivation, components, and the app shell.
+- TypeScript typecheck passed.
+- Vitest test suite: **34 tests passed across 7 test files**.
+- Tests cover API error handling and uploads, polling behavior, history reconciliation, verdict derivation, components, and the application shell.
+
+**Backend**
+
+- Previously recorded Python environment: macOS Apple Silicon, Python 3.13, MediaPipe 1.2.3.
+- Recorded test result: 306 passed, 8 skipped, 7 failed.
+- The seven failures required uncommitted HiDF research artifacts, including extracted videos, fusion score caches, and Phase 8/9 feature inputs.
+
+Backend test results are environment-dependent. The research-artifact-dependent failures should not be interpreted as passing tests.
 
 </details>
 
@@ -308,71 +448,100 @@ npm test
 
 ```text
 BioTrace/
-├── frontend/                 # React + TypeScript workstation (Vite)
+├── frontend/                 # React + TypeScript workstation
 │   ├── src/
-│   │   ├── api/              # typed REST client + contracts
-│   │   ├── components/       # cards, badges, charts, dropzone, layout
-│   │   ├── hooks/            # health, job polling, history
-│   │   ├── lib/              # verdict logic, formatting, report text
-│   │   ├── views/            # Studio · Explainability · Audit · Diagnostics
+│   │   ├── api/              # Typed REST client and contracts
+│   │   ├── components/       # Cards, badges, charts, dropzone, layout
+│   │   ├── hooks/            # Health, job polling, history
+│   │   ├── lib/              # Verdict logic, formatting, report utilities
+│   │   ├── views/            # Studio, Explainability, Audit, Diagnostics
 │   │   └── test/             # Vitest + Testing Library
-│   └── dist/                 # production build (gitignored)
+│   └── dist/                 # Production build output
+│
 ├── ai-engine/                # FastAPI + PyTorch AI engine
-│   └── src/biotrace/
-│       ├── api/v1/           # health · jobs · uploads · baseline · multimodal
-│       ├── services/         # job manager + video inspector
-│       ├── visual_detection/ # EfficientNet-B0 baseline
-│       ├── rppg/             # CHROM/POS signal extraction
-│       ├── facial_dynamics/  # EAR + blink kinematics
-│       └── multimodal/       # fusion orchestration
-├── scripts/                  # dataset + model utilities
-├── docs/                     # architecture, methodology, results
-├── reports/                  # history, metrics, screenshots
-├── run_workstation.sh        # one-command launcher (macOS/Linux)
-└── run_workstation.bat       # one-command launcher (Windows)
+│   ├── src/biotrace/
+│   │   ├── api/v1/           # Health, jobs, uploads, baseline, multimodal
+│   │   ├── services/         # Job manager and video inspector
+│   │   ├── visual_detection/ # EfficientNet-B0 baseline
+│   │   ├── rppg/             # CHROM/POS signal extraction
+│   │   ├── facial_dynamics/  # EAR and blink kinematics
+│   │   └── multimodal/       # Fusion orchestration
+│   ├── tests/                # Backend tests
+│   └── requirements.txt     # Python dependencies
+│
+├── scripts/                  # Dataset and model utilities
+├── docs/                     # Architecture, methodology, results
+├── reports/                  # Experimental reports and screenshots
+├── research/                 # Research assets and experiments
+├── datasets/                 # Dataset-related resources
+├── java-client/              # Earlier desktop client
+│
+├── run_backend.ps1           # Windows backend launcher
+├── run_backend.bat           # Windows backend launcher
+├── run_workstation.ps1       # Windows workstation launcher
+├── run_workstation.bat       # Windows workstation launcher
+└── run_workstation.sh        # macOS/Linux workstation launcher
 ```
 
 ---
 
 ## 🩺 Troubleshooting
 
-| Symptom | Fix |
+| Symptom | Possible cause and fix |
 | :--- | :--- |
-| `vite: not found` / `tsc: not found` | Dev deps were skipped (`NODE_ENV=production`). Run `npm --prefix frontend install --include=dev`. |
-| Header shows **ENGINE: OFFLINE** | Backend isn't running or the wrong port is targeted. Start the launcher, or set `VITE_API_TARGET`. |
-| `Address already in use` | Launcher picks a free port automatically; for manual runs, change `--port`. |
-| Multimodal shows **MODELS_MISSING** | Run `.venv/bin/python scripts/download_models.py`, then check `/api/v1/multimodal/info`. |
-| Upload returns **413** | Raise `BIOTRACE_MAX_VIDEO_SIZE_MB` (default 500) before starting the engine. |
-| UI looks stale after a build | FastAPI mounts `frontend/dist` at startup — restart the backend. |
-| Deep link 404 | Use the production single-origin mode, or the Vite dev server; both serve the SPA fallback. |
+| `vite: not found` or `tsc: not found` | Frontend development dependencies may be missing. Run `npm --prefix frontend install --include=dev`. |
+| `ENGINE: OFFLINE` | The backend may not be running, or the frontend may be targeting the wrong port. Start the backend and verify `http://127.0.0.1:8000/api/v1/health`. |
+| `Connection refused` on port 8000 | Start the FastAPI backend before using the frontend. |
+| `Form data requires "python-multipart"` | Install it into the backend environment: `ai-engine/.venv/bin/python -m pip install python-multipart` (Windows: `ai-engine\.venv\Scripts\python.exe -m pip install python-multipart`). |
+| `Address already in use` | Another process is occupying the port. Stop that process or choose a different port and update the frontend API target. |
+| `MODELS_MISSING` | Run the model download script using the backend virtual environment's Python. |
+| Upload returns `413` | Check the configured `BIOTRACE_MAX_VIDEO_SIZE_MB` limit. |
+| Frontend looks stale after a production build | Rebuild the frontend and restart the backend if it serves the built SPA. |
+| Deep-link navigation returns 404 | Verify that the frontend development server or production SPA fallback is configured correctly. |
+
+### Backend health check
+
+Once the backend is running, open:
+
+http://127.0.0.1:8000/api/v1/health
+
+The interactive API documentation is available at:
+
+http://127.0.0.1:8000/docs
 
 ---
 
 ## 📚 Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design, data contracts, SPA + upload flow
-- [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) — Protocol C split, actor isolation, feature math
-- [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md) — metrics, bootstrap significance, validity limits
-- [Phase 10 fusion report](reports/history/phase10_fusion_report.md) — experiment log and parameter disclosure
-- [Final acceptance report](reports/history/final_application_acceptance_report.md) — end-to-end verification checklist
+| Document | Description |
+| :--- | :--- |
+| [Architecture](docs/ARCHITECTURE.md) | System design, API contracts, SPA, and upload flow |
+| [Research Methodology](docs/RESEARCH_METHODOLOGY.md) | Protocol C split, actor isolation, and feature methodology |
+| [Results and Limitations](docs/RESULTS_AND_LIMITATIONS.md) | Metrics, bootstrap analysis, and validity limitations |
+| [Phase 10 Fusion Report](reports/history/phase10_fusion_report.md) | Experiment log and parameter disclosure |
+| [Final Acceptance Report](reports/history/final_application_acceptance_report.md) | End-to-end verification checklist |
 
 ---
 
 ## 👤 Author & License
 
-**Sravya Mummana** — [@SravyaMummana2006](https://github.com/SravyaMummana2006) · [Repository](https://github.com/SravyaMummana2006/BioTrace)
+**Sravya Mummana**
 
-Released under the **MIT License** — see [LICENSE](LICENSE).
+[GitHub Profile](https://github.com/SravyaMummana2006) · [BIOTrace Repository](https://github.com/SravyaMummana2006/BioTrace)
+
+Released under the **MIT License**. See [LICENSE](LICENSE).
 
 <div align="center">
 
-**If BIOTrace helps your research or forensics work, consider starring the repo ⭐**
+**If BIOTrace helps your research or forensics work, consider starring the repository ⭐**
 
 </div>
 
 ---
 
 ## 📝 Citation
+
+If you use BIOTrace in research or related work, please cite:
 
 ```bibtex
 @software{Mummana_BIOTrace_2026,
@@ -384,4 +553,4 @@ Released under the **MIT License** — see [LICENSE](LICENSE).
 }
 ```
 
-Machine-readable metadata: [CITATION.cff](CITATION.cff).
+Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
